@@ -1,0 +1,8 @@
+/owner-id
+/drive-folder
+/drive.conf*
+/jobs.sqlite*
+/*.plist
+/project/
+/Studio/
+/releases/
