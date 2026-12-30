@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")"
-V="${VIENEU_HOME:-$HOME/Documents/money-faming/VieNeu-TTS}"
-PY="$V/.venv/bin/python"
+source ../config/env.sh
 mkdir -p audio review frames render scene
 case "${1:-build}" in
- voice) PYTHONPATH="$V/src" HF_HUB_OFFLINE=1 "$PY" src/voice.py; exit;;
+ voice) "$PY" src/voice.py; exit;;
  build) bash src/produce.sh;;
  blend) bash src/render.sh;;
  finish) ;;

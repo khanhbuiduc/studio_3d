@@ -9,3 +9,9 @@ __pycache__/
 /V3/clean/
 /V4/boards/
 /V4/render/Test-*.png
+/.runtime/
+/.venv/
+/models/cache/
+/.cache/
+/.work/
+/engine/**/__pycache__/

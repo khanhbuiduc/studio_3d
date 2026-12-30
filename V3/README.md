@@ -14,10 +14,10 @@ Phim dọc 110 giây, 1080 × 1920, H.264, 30 fps, âm thanh stereo AAC 48 kHz. 
 
 Chạy từ thư mục V3 bằng Bash trên máy này. Các lệnh xuất lại ghi đè bản cùng tên. Lưu bản sao nếu đã sửa tay. Các đường dẫn VieNeu và FFmpeg đặt trong env.sh.
 
-1. Mở môi trường bằng `source env.sh`. Giữ nguyên bộ WAV để dựng lại đúng bản phối. Khi đổi lời, chỉnh story.txt và chạy `$PY src/voice.py`, `$PY src/count.py`.
-2. Chạy `$PY src/sound.py` và `$PY src/export.py` để dựng âm thanh, kịch bản và phụ đề.
+1. Mở môi trường bằng `source env.sh`. Giữ nguyên bộ WAV để dựng lại đúng bản phối. Khi đổi lời, chỉnh story.txt và chạy `"$PY" src/voice.py`, `"$PY" src/count.py`.
+2. Chạy `"$PY" src/sound.py` và `"$PY" src/export.py` để dựng âm thanh, kịch bản và phụ đề.
 3. Dùng `bash src/run.sh 1 2 3 4 5 6 7` để tạo lại cảnh từ mã và render. Lệnh này thay thế bản Blender đã biên tập tay. Nếu chỉ thiếu ảnh, dùng `bash src/resume.sh 1 2 3 4 5 6 7`. Sau đó dùng `bash src/clean.sh` cho lớp nền. Lệnh clean tiếp tục từ ảnh còn thiếu, hãy dùng thư mục clean mới nếu đã đổi máy quay phần 7.
-4. Chạy `$PY src/film.py 1 2 3 4 5 6 7` để xuất bảy phần. Có thể truyền số của một phần riêng. Sau đó chạy `bash src/join.sh` và `$PY src/check.py`. Bản ghép sử dụng đường tiếng liên tục của cả phim để tránh ngắt âm ở sáu điểm nối.
+4. Chạy `"$PY" src/film.py 1 2 3 4 5 6 7` để xuất bảy phần. Có thể truyền số của một phần riêng. Sau đó chạy `bash src/join.sh` và `"$PY" src/check.py`. Bản ghép sử dụng đường tiếng liên tục của cả phim để tránh ngắt âm ở sáu điểm nối.
 
 ## Cấu trúc mã
 
@@ -31,7 +31,7 @@ Từ thư mục V3, dùng các lệnh sau. Kết quả chi tiết nằm trong re
 - `bash check.sh --pixels --decode` đọc từng ảnh JPEG và giải mã toàn bộ hình, tiếng của bảy đoạn cùng hai phim đã ghép. Việc kiểm tra này có thể mất hơn một phút trên CPU.
 - `bash check.sh --pixels --repair-frames` chỉ dựng lại các ảnh thiếu hoặc lỗi từ tệp Blender. Ảnh hỏng được sao lưu ở review/repair-*. Các ảnh đã sửa cần ghép lại bằng src/film.py cho những phần liên quan, sau đó chạy src/join.sh và src/mobile.sh.
 - `bash check.sh --outputs-only` bỏ qua bộ ảnh trung gian khi kiểm tra thư mục làm việc chỉ còn các đầu ra, âm thanh và cảnh.
-- `source env.sh` rồi `$PY src/test_repair.py` kiểm thử phục hồi bằng bản sao cô lập, không sửa ảnh đang dùng.
+- `source env.sh` rồi `"$PY" src/test_repair.py` kiểm thử phục hồi bằng bản sao cô lập, không sửa ảnh đang dùng.
 
 Tệp V3-studio.zip là gói nguồn và âm thanh. Tệp này không chứa phim xuất, 1.650 ảnh gốc và 135 ảnh nền. Để dựng lại từ gói nguồn đã giải nén, tạo các thư mục frames, parts, review, clean nếu chưa có, rồi chạy src/resume.sh, src/clean.sh, src/film.py, src/join.sh và src/mobile.sh theo hướng dẫn trên.
 

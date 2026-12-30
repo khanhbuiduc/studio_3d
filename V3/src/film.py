@@ -11,7 +11,7 @@ W,H=1080,1920
 gold='#ffda6a'
 @lru_cache(None)
 def font(px):
- return ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-Heavy.ttf',px)
+ return ImageFont.truetype(str(Path(__file__).resolve().parents[2]/'assets/fonts/Lato-Heavy.ttf'),px)
 def txt(d,p,msg,px,col='white',edge=0):
  d.text(p,msg,anchor='mm',font=font(px),stroke_fill='#241730',stroke_width=edge,fill=col)
 def grade(peak,base):

@@ -22,4 +22,4 @@ Chạy từ V4 trên máy hiện tại. Lưu một bản sao riêng của các c
 - `bash run.sh` giữ nguyên lời đã thu, dựng lại các bản duyệt và tệp Blender.
 - `node src/test-player.js` kiểm tra chọn cảnh, tìm vị trí, tốc độ và lặp bằng mô phỏng. Kiểm tra này không đo giao diện trên trình duyệt thực.
 
-Các đường dẫn cài đặt của máy nằm trong env.sh. Mã dùng Node, Blender, FFmpeg, Lato, Python có scipy, numpy, soundfile và Pillow.
+Chạy bash setup.sh ở gốc kho. env.sh nạp cấu hình chung từ config. Mã dùng Node, Blender, FFmpeg, Lato, Python có scipy, numpy, soundfile và Pillow.

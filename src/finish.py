@@ -32,9 +32,9 @@ for j,(start,words) in enumerate([(.58,['Đêm giao thừa,','An chạy ào','v�
   p=end
 track[-sr:]*=np.linspace(1,0,sr)
 sf.write('audio/mix.wav',track,sr)
-ff=os.environ.get('FFMPEG',str(Path.home()/'Documents/OpenChatCut/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg'))
+ff=os.environ.get('FFMPEG',str(Path(__file__).resolve().parents[1]/'.runtime/bin/ffmpeg'))
 proc=sp.Popen([ff,'-y','-v','error','-f','image2pipe','-vcodec','mjpeg','-r','30','-i','-','-i','audio/mix.wav','-c:v','libx264','-threads','3','-preset','fast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','render/Ve-kip-don-Tet.mp4'],stdin=sp.PIPE)
-font=ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-Heavy.ttf',47)
+font=ImageFont.truetype(str(Path(__file__).resolve().parents[1]/'assets/fonts/Lato-Heavy.ttf'),47)
 for f in range(1,451):
  path=Path('frames/%04d.png'%f)
  for attempt in range(180):

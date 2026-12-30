@@ -34,9 +34,9 @@ for j,cue in enumerate(json.load(open('story.json'))['voices']):
   p=end
 track[-sr:]*=np.linspace(1,0,sr)
 sf.write('audio/mix.wav',track,sr)
-ff=os.environ.get('FFMPEG',str(Path.home()/'Documents/OpenChatCut/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg'))
+ff=os.environ.get('FFMPEG',str(Path(__file__).resolve().parents[2]/'.runtime/bin/ffmpeg'))
 proc=sp.Popen([ff,'-y','-v','error','-f','image2pipe','-vcodec','mjpeg','-r','30','-i','-','-i','audio/mix.wav','-c:v','libx264','-threads','3','-preset','fast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','render/Ve-kip-don-Tet-V2.mp4'],stdin=sp.PIPE)
-font=ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-Heavy.ttf',86)
+font=ImageFont.truetype(str(Path(__file__).resolve().parents[2]/'assets/fonts/Lato-Heavy.ttf'),86)
 Y,X=np.mgrid[-1:1:192j,-1:1:108j]
 mask=Image.fromarray(np.uint8(255-17*X**2-16*Y**2)).resize((1080,1920)).convert('RGB')
 grade=[min(255,int((i/255)**.94*peak+base)) for peak,base in [(260,1),(256,2),(253,6)] for i in range(256)]

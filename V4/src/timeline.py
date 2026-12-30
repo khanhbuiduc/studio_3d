@@ -13,7 +13,7 @@ for channel,name in enumerate(['Nhac','Hieu-ung','Thoai'],1):
  strip=editor.strips.new_sound(name,str(root/f'render/{name}.wav'),channel,1)
  strip.sound.filepath=f'//render/{name}.wav'
  assert strip.frame_duration==2820
-fonts=[b.data.fonts.load('/usr/share/fonts/truetype/lato/Lato-'+n+'.ttf') for n in ['Regular','Heavy']]
+fonts=[b.data.fonts.load(str(Path(__file__).resolve().parents[2]/'assets/fonts'/f'Lato-{n}.ttf')) for n in ['Regular','Heavy']]
 for font in fonts:font.pack()
 def label(text,start,end,channel,sz,x,y,col,wrap):
  strip=editor.strips.new_effect(name=text[:42],type='TEXT',channel=channel,frame_start=start,length=end-start)

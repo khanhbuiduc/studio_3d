@@ -1,49 +1,45 @@
 # Studio 3D
 
-Dự án phim hoạt hình dọc dùng Blender, Python và VieNeu-TTS. Dùng Git LFS khi tải kho để nhận đủ phim và các gói ZIP.
+Phim dọc bằng Blender 5.3 và Python, giọng tiếng Việt chạy trên CPU. Mở [Studio.html](Studio.html) bằng trình duyệt trên máy sau khi tải đủ video.
+
+## Cài mới
+
+Mục tiêu là Ubuntu 24.04 x86-64 có Bash, Git, curl, chứng chỉ HTTPS, Python 3.12 và thư viện đồ họa Mesa/OpenGL. Trên Windows có thể thử Ubuntu qua WSL2. Chưa kiểm thử Windows gốc, ARM và macOS. Nên để trống 12 GB cho ứng dụng, mô hình, Git LFS và bản dựng. Cần mạng khi cài lần đầu. Không cần cài riêng VieNeu, Blender hay FFmpeg.
 
 ```bash
-git lfs install
 git clone https://github.com/khanhbuiduc/studio_3d.git
 cd studio_3d
-git lfs pull
+bash setup.sh
 ```
 
-Mở [Studio.html](Studio.html) trên máy sau khi tải để xem và chuyển giữa các phần.
+Khi máy thiếu gói nền, cài bằng trình quản lý gói của hệ điều hành trước khi chạy. Trên Ubuntu 24.04 có thể dùng `sudo apt install git curl ca-certificates python3 libgl1 libegl1 libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libxrandr2 libxxf86vm1 libwayland-client0 libpulse0`. Script không tự chạy sudo.
 
-| Phiên bản | Nội dung |
-|---|---|
-| V1 | Về kịp đón Tết, bản thử 15 giây ở thư mục gốc |
-| [V2](V2/README.md) | Bản Full HD với bộ xương nhân vật |
-| [V3](V3/README.md) | Người cuối cùng bạn ôm, 7 phần, 110 giây |
-| [V4](V4/README.md) | Đơn hàng trễ mười năm, kịch bản và bản đọc thử 94 giây |
+- `bash setup.sh --core` cài bộ dựng dùng lời có sẵn, bỏ qua mô hình TTS.
+- `bash setup.sh --skip-media` không chạy Git LFS pull. Để tránh tải phim ngay từ đầu, dùng `GIT_LFS_SKIP_SMUDGE=1 git clone ...`. Khi cần phim, chạy lại setup.sh không có cờ này.
+- `bash setup.sh --system-blender` bỏ qua tải Blender khi máy đã có Blender 5.3 trong PATH. Bản nội bộ nếu đã có vẫn được ưu tiên.
+- Khi gặp gián đoạn, chạy lại setup.sh. Các gói đã cài và tệp mô hình còn nguyên được dùng lại. Khởi tạo môi trường mới khi đổi vị trí thư mục, không sao chép .venv sang máy khác.
 
-Ảnh trung gian và thư mục kiểm tra được tạo lại khi dựng. Các tệp env.sh sử dụng đường dẫn cài đặt trên máy dựng ban đầu.
-
-## V1 · Về kịp đón Tết
-
-Phim thử nghiệm 15 giây, 576 × 1024, 30 hình/giây. Mở `render/Ve-kip-don-Tet.mp4` để xem bản phối. Mở `scene/Home.blend` để chỉnh cảnh và chuyển động. Trong Blender, chọn góc nhìn camera và chế độ Solid với màu Object. Âm thanh, chỉnh màu và chữ được ghép riêng sau khi render.
-
-| Khung hình | Nội dung |
-|---|---|
-| 1–120 | An chạy vào phòng |
-| 121–285 | Hai mẹ con ôm nhau |
-| 286–450 | Máy tiến gần giọt nước mắt |
-
-## Dựng lại trên máy này
-
-Chạy từ thư mục studio 3d. Các lệnh dưới đây ghi lại các tệp cùng tên. Lưu bản sao riêng nếu đã sửa tay.
+## Thử giọng Việt ngoại tuyến
 
 ```bash
-V="$HOME/Documents/money-faming/VieNeu-TTS"
-# Tuỳ chọn tạo lại lời kể
-PYTHONPATH="$V/src" HF_HUB_OFFLINE=1 "$V/.venv/bin/python" src/voice.py
-# Dựng lại từ mã nguồn với Blender 5.3 và render toàn bộ
-bash src/render.sh
-# Ghép nhạc, lời và chữ bằng Pillow, NumPy, SoundFile và FFmpeg
-"$V/.venv/bin/python" src/finish.py
+source config/env.sh
+"$PY" tools/doctor.py
+"$PY" engine/tts/speak.py 'Mẹ ơi, con về rồi!' .work/loi-chao.wav --voice 'Hải Đăng'
 ```
 
-Nếu sửa trực tiếp tệp Blender, thay lệnh bash src/render.sh bằng `blender -b scene/Home.blend -o "$PWD/frames/" -F PNG -a`. Có thể đặt biến FFMPEG để chọn chương trình mã hóa khác.
+## Các tập
 
-Lời thoại ở src/voice.py. Khi thay lời cần cập nhật nội dung và mốc phụ đề ở src/finish.py. Giọng đọc Hải Đăng được dùng cho cả lời kể và lời nhân vật. Chuyển động dùng keyframe trực tiếp trên các nhóm đối tượng. Chưa có đồng bộ khẩu hình.
+| Phiên bản | Nội dung | Dựng từ thư mục gốc |
+|---|---|---|
+| V1 | Về kịp đón Tết, thử 15 giây | `bash run.sh build` |
+| [V2](V2/README.md) | Bản Full HD với bộ xương | `bash V2/run.sh build` |
+| [V3](V3/README.md) | Người cuối cùng bạn ôm, 7 phần, 110 giây | `bash V3/rebuild.sh` |
+| [V4](V4/README.md) | Đơn hàng trễ mười năm, bản đọc 94 giây | `bash V4/run.sh` |
+
+Các lệnh dựng từng tập có thể ghi lại kết quả cùng tên. Sao lưu thay đổi tay trước khi dựng. Chạy `bash V3/check.sh --outputs-only` để kiểm tra bản phát hành có sẵn mà không dựng lại. Các ZIP phiên bản cũ là ảnh chụp tại thời điểm sản xuất, hãy dùng mã nguồn hiện tại của kho cho cài đặt mới.
+
+## Thành phần và dữ liệu
+
+Bộ cài đặt công cụ ở .runtime, thư viện Python ở .venv và trọng số ở models/cache. Ba thư mục này không đưa lên Git. Lần đầu setup tải [Blender](https://download.blender.org/release/Blender5.3/), [uv](https://pypi.org/project/uv/), [FFmpeg và FFprobe](https://www.npmjs.com/package/@remotion/compositor-linux-x64-gnu), [Git LFS](https://github.com/git-lfs/git-lfs) nếu thiếu, [VieNeu](https://pypi.org/project/vieneu/3.8.3/), [VieNeu Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) và [MOSS](https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX). Mỗi thành phần giữ giấy phép riêng. Font Lato đi kèm giấy phép OFL trong assets/fonts.
+
+Không có khóa dịch vụ trong kho. Quyền GitHub, Google Drive và ứng dụng chạy kỹ năng AI thuộc người dùng từng máy. Dựng phim cục bộ không cần tài khoản Drive hoặc API AI trả phí.
