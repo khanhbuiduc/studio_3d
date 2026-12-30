@@ -1,4 +1,4 @@
-STUDIO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+STUDIO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-${(%):-%x}}")/.." && pwd)"
 export STUDIO_ROOT
 export PATH="$STUDIO_ROOT/.runtime/bin:$STUDIO_ROOT/.venv/bin:$PATH"
 export PY="$STUDIO_ROOT/.venv/bin/python"

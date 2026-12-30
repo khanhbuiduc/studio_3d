@@ -4,13 +4,29 @@ Phim dọc bằng Blender 5.3 và Python, giọng tiếng Việt chạy trên CP
 
 ## Cài mới
 
-Mục tiêu là Ubuntu 24.04 x86-64 có Bash, Git, curl, chứng chỉ HTTPS, Python 3.12 và thư viện đồ họa Mesa/OpenGL. Trên Windows có thể thử Ubuntu qua WSL2. Chưa kiểm thử Windows gốc, ARM và macOS. Nên để trống 12 GB cho ứng dụng, mô hình, Git LFS và bản dựng. Cần mạng khi cài lần đầu. Không cần cài riêng VieNeu, Blender hay FFmpeg.
+Mục tiêu là Ubuntu 24.04 x86-64 có Bash, Git, curl, chứng chỉ HTTPS, Python 3.12 và thư viện đồ họa Mesa/OpenGL. Trên Windows có thể thử Ubuntu qua WSL2. Đã thử trên macOS Apple Silicon. Chưa kiểm thử Windows gốc. Nên để trống 12 GB cho ứng dụng, mô hình, Git LFS và bản dựng. Cần mạng khi cài lần đầu. Không cần cài riêng VieNeu, Blender hay FFmpeg.
 
 ```bash
 git clone https://github.com/khanhbuiduc/studio_3d.git
 cd studio_3d
 bash setup.sh
 ```
+
+### macOS Apple Silicon
+
+Dùng Terminal trên Mac có Xcode Command Line Tools và Homebrew. Trong thư mục kho, chạy các lệnh sau.
+
+```bash
+brew install uv git-lfs ffmpeg
+bash setup.sh
+bash verify.sh
+./studio render welcome
+open Studio.html
+```
+
+Blender 5.3.0 arm64 được cài riêng ở `.runtime/Blender.app`. Chạy trong phiên đăng nhập có quyền dùng Metal. Video thử nằm ở `.work/welcome-*/preview.mp4`. Trang Studio.html mở thư viện phim đi kèm.
+
+### Ubuntu
 
 Khi máy thiếu gói nền, cài bằng trình quản lý gói của hệ điều hành trước khi chạy. Trên Ubuntu 24.04 có thể dùng `sudo apt install git curl ca-certificates python3 libgl1 libegl1 libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libxrandr2 libxxf86vm1 libwayland-client0 libpulse0`. Script không tự chạy sudo.
 

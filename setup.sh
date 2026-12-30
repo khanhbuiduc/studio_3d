@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-case "$(uname -sm)" in "Linux x86_64") ;; *) echo "Cần Linux x86-64 (Windows dùng Ubuntu qua WSL2)." >&2; exit 2;; esac
+platform="$(uname -sm)"
+case "$platform" in
+  "Linux x86_64"|"Darwin arm64") ;;
+  *) echo "Cần Linux x86-64 hoặc macOS Apple Silicon." >&2; exit 2;;
+esac
 for c in python3 curl git; do command -v "$c" >/dev/null || { echo "Thiếu $c. Xem README.md" >&2; exit 2; }; done
-python3 -c 'import tarfile;assert hasattr(tarfile,"data_filter"),"Cần Python 3.12 hoặc bản có tarfile.data_filter"'
+if [[ $platform == Linux* ]]; then
+  python3 -c 'import tarfile;assert hasattr(tarfile,"data_filter"),"Cần Python 3.12 hoặc bản có tarfile.data_filter"'
+fi
 tts=1; media=1; blender_args=()
 for arg in "$@";do
  case "$arg" in
@@ -15,7 +21,11 @@ for arg in "$@";do
  esac
 done
 mkdir -p .runtime .work frames review V2/{frames,review} V3/{clean,frames,review} V4/boards
-python3 tools/bootstrap.py "${blender_args[@]}"
+if [[ $platform == "Darwin arm64" ]]; then
+  bash tools/bootstrap-macos.sh "${blender_args[0]:-}"
+else
+  python3 tools/bootstrap.py "${blender_args[@]}"
+fi
 source config/env.sh
 if [[ ! -x "$PY" ]];then uv venv --python 3.12 .venv;fi
 lock=config/requirements.lock
@@ -41,4 +51,4 @@ if [[ -e .git ]]; then
   fi
 fi
 if ((tts)); then "$PY" tools/fetch_models.py;fi
-"$PY" tools/doctor.py "${@}"
+"$PY" tools/doctor.py "$@"
