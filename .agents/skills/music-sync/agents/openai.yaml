@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nhạc và nhịp dựng"
+  short_description: "Đồng bộ nhịp, chuyển cảnh và hiệu ứng âm thanh"
+  default_prompt: "Dùng $music-sync để đồng bộ nhịp, chuyển cảnh và hiệu ứng âm thanh."

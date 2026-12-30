@@ -1,0 +1,4 @@
+interface:
+  display_name: "Điều khiển nhân vật"
+  short_description: "Đặt trục vai, cổ và nhóm chuyển động V5"
+  default_prompt: "Dùng $character-rigging để đặt trục vai, cổ và nhóm chuyển động v5."

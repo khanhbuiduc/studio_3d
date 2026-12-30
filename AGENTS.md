@@ -26,3 +26,16 @@ Mở thư mục gốc Studio 3D trong Codex để dùng các kỹ năng ở `.ag
 - Xuất, kiểm tra, giao phim dùng studio-video-editing và studio-delivery.
 
 Dùng `./studio` hoặc `source config/env.sh` rồi `"$PY"` để dùng đúng môi trường. Thử nghiệm nằm trong .work. Không đồng bộ các lần chạy thử không được chọn làm bản phát hành.
+
+## Kỹ năng V5
+
+- anime-character — Chỉnh mắt, tóc và phụ kiện nhân vật anime V5.
+- anime-shading — Cân màu da, vải và ánh viền theo pháp tuyến.
+- procedural-modeling — Dựng bề mặt và nếp váy từ hàm tham số.
+- character-rigging — Đặt trục vai, cổ và nhóm chuyển động V5.
+- hair-cloth-physics — Điều chỉnh độ trễ, biên độ gió và độ rủ.
+- code-visualization — Căn mã minh hoạ với thời điểm đổi hình.
+- geometry-reveal — Đồng bộ vệt quét với vật liệu và lưới tam giác.
+- particle-vfx — Tạo hạt sáng có chuyển động ổn định giữa các khung.
+- music-sync — Đồng bộ nhịp, chuyển cảnh và hiệu ứng âm thanh.
+- cinematic-rendering — Kiểm tra máy quay và ghép bản phim Full HD.

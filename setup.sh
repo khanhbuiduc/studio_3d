@@ -14,6 +14,7 @@ for arg in "$@";do
  *) echo "Tùy chọn không hợp lệ: $arg" >&2;exit 2;;
  esac
 done
+if ! command -v g++ >/dev/null || [[ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf || ! -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf ]];then echo "Để dựng V5 trên Ubuntu cần thêm g++ và fonts-dejavu-core.";fi
 mkdir -p .runtime .work frames review V2/{frames,review} V3/{clean,frames,review} V4/boards
 python3 tools/bootstrap.py "${blender_args[@]}"
 source config/env.sh

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bụi sao"
+  short_description: "Tạo hạt sáng có chuyển động ổn định giữa các khung"
+  default_prompt: "Dùng $particle-vfx để tạo hạt sáng có chuyển động ổn định giữa các khung."

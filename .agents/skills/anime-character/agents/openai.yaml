@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tạo hình anime"
+  short_description: "Chỉnh mắt, tóc và phụ kiện nhân vật anime V5"
+  default_prompt: "Dùng $anime-character để chỉnh mắt, tóc và phụ kiện nhân vật anime v5."

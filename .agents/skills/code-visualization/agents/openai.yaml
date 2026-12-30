@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trình bày mã"
+  short_description: "Căn mã minh hoạ với thời điểm đổi hình"
+  default_prompt: "Dùng $code-visualization để căn mã minh hoạ với thời điểm đổi hình."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xuất phim toàn cảnh"
+  short_description: "Kiểm tra máy quay và ghép bản phim Full HD"
+  default_prompt: "Dùng $cinematic-rendering để kiểm tra máy quay và ghép bản phim full hd."

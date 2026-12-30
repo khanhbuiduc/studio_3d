@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chuyển động tóc và váy"
+  short_description: "Điều chỉnh độ trễ, biên độ gió và độ rủ"
+  default_prompt: "Dùng $hair-cloth-physics để điều chỉnh độ trễ, biên độ gió và độ rủ."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lưới tham số"
+  short_description: "Dựng bề mặt và nếp váy từ hàm tham số"
+  default_prompt: "Dùng $procedural-modeling để dựng bề mặt và nếp váy từ hàm tham số."

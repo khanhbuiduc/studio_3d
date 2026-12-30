@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quét lưới"
+  short_description: "Đồng bộ vệt quét với vật liệu và lưới tam giác"
+  default_prompt: "Dùng $geometry-reveal để đồng bộ vệt quét với vật liệu và lưới tam giác."

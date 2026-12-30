@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chất liệu anime"
+  short_description: "Cân màu da, vải và ánh viền theo pháp tuyến"
+  default_prompt: "Dùng $anime-shading để cân màu da, vải và ánh viền theo pháp tuyến."
