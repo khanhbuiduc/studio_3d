@@ -5,8 +5,8 @@ Thư mục gốc của kho này là `studio 3d/`. Lưu mọi tệp dự án tron
 ## Google Drive
 
 - Lấy thư mục đích bằng `git config --local --get studio.driveFolder`. Chỉ lưu liên kết trong cấu hình Git cục bộ, không đưa vào kho công khai. Trước khi tải, kiểm tra đường dẫn và nội dung để tránh tạo bản trùng.
-- Mỗi khi xuất xong và kiểm tra một video, kể cả từng phân đoạn và bản ghép hoàn chỉnh, đồng bộ tệp đó lên Google Drive.
-- Giữ đường dẫn tương đối theo phiên bản trong thư mục Drive của dự án. Kiểm tra tệp trên Drive sau khi tải lên. Giữ nguyên quyền chia sẻ.
+- Trong mỗi phiên bản trên Drive, dùng ba thư mục `Nhân vật`, `Bối cảnh` và `Video thành phẩm`. Chỉ tải mô hình nhân vật đã hoàn thiện, bối cảnh đã hoàn thiện nếu có tệp riêng, và video hoàn chỉnh đã kiểm tra vào thư mục tương ứng.
+- Giữ bản thử, phân đoạn rời và tài nguyên trung gian trong kho cục bộ. Tiếp tục đồng bộ Git theo quy tắc bên dưới. Kiểm tra các tệp thành phẩm sau khi tải và giữ nguyên quyền chia sẻ.
 - Nếu chưa có kết nối hoặc chưa xác định được thư mục đích, giữ bản trên máy và báo rõ các video chưa đồng bộ. Tiếp tục đồng bộ Git độc lập.
 
 ## GitHub
