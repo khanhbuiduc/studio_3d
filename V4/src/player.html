@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đơn hàng trễ mười năm • Phòng duyệt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf4e6;color:#272521;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:38px 4%}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9bfa9;padding-bottom:22px;margin-bottom:26px}
+small,label,.tag{font-weight:700;letter-spacing:1.6px;text-transform:uppercase;font-size:12px}
+h1{font:600 clamp(29px,4vw,50px)/1.15 Georgia,serif;margin:10px 0}p{margin:4px 0 15px}
+button,select{font:inherit;cursor:pointer;border:none;border-radius:8px;padding:10px 14px;background:#eee6d4;color:inherit}
+button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #fb8257}
+#columns{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+#left{background:#192f30;color:#fff7df;border-radius:16px;padding:clamp(17px,3vw,36px);align-self:start}
+#left small,.tag{color:#ffc481}#role{margin-top:25px;color:#9fdbcd}
+#words{font:600 clamp(24px,2.8vw,34px)/1.36 Georgia,serif;min-height:145px;padding:10px 0 25px;margin:0}
+#notes{border-top:1px solid #ffffff30;padding:18px 0 0;min-height:178px}
+#notes p{font-size:17px}#notes small{opacity:.96}
+#time{font:14px monospace;display:flex;justify-content:space-between}
+input[type=range]{width:100%;margin:17px 0;accent-color:#ffae71;cursor:pointer}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav button,nav select{background:#30494b;color:#fff7df;font-size:15px;padding:10px}
+#toggle{background:#ffb475;color:#192f30;min-width:95px;font-weight:bold}
+#loop[aria-pressed=true]{background:#b5ecdc;color:#143333}
+#list{max-height:610px;overflow:auto;scrollbar-width:thin}
+#list button{display:grid;grid-template-columns:47px 1fr;width:100%;text-align:left;font-size:15px;border-radius:0;border-bottom:1px solid #ded5c5;background:transparent;padding:12px 10px;gap:9px}
+#list button:hover{background:#f0e6d4}
+#list button.on{background:#ffe3ba;border-left:4px solid #e35b35;padding-left:6px}
+#list b{color:#90442a;font-size:13px}
+h3{margin:14px 0 4px;font-size:15px;color:#396461}
+#progress{background:#f2e7d3;padding:7px 13px;border-radius:20px;white-space:nowrap}
+footer{margin-top:26px;font-size:13px;color:#615d52}
+@media(max-width:760px){main{padding:18px 4%}#columns{display:block}#list{height:310px}header{display:block}#progress{display:inline-block}#words{min-height:120px}#notes{min-height:140px}aside{margin-top:20px}}
+</style></head><body><main>
+<header><div><small>Studio 3D &nbsp; / &nbsp; V4 &nbsp; / &nbsp; Bản đọc thử</small><h1>Đơn hàng trễ mười năm</h1></div><span id="progress">7 phần · 27 cảnh · 1 phút 34 giây</span></header>
+<div id="columns"><section id="left">
+<div class="tag" id="shot"></div><div id="role"></div><p id="words"></p>
+<div id="notes"><small>Hình ảnh và diễn xuất</small><p id="act"></p><small>Âm thanh dự kiến</small><p id="sound"></p></div>
+<div id="time"><span id="now">00:00</span><span>01:34</span></div>
+<input aria-label="Vị trí phát" type="range" min="0" max="94" step="0.01" value="0" id="seek">
+<nav><button id="prev" aria-label="Cảnh trước">◀</button><button id="toggle">Phát</button><button id="next" aria-label="Cảnh sau">▶</button><button id="loop" aria-pressed="false">Lặp cảnh</button><select id="speed" aria-label="Tốc độ"><option>0.8</option><option selected>1</option><option>1.2</option><option>1.5</option></select></nav>
+</section><aside><small>Chọn cảnh để nghe</small><div id="list"></div></aside></div>
+<footer>Phím cách để phát hoặc dừng. Dùng ← và → để chuyển cảnh. Bản duyệt gồm thoại, nhạc thử và chỉ dẫn dựng hình. Tệp hoạt động ngoại tuyến.</footer>
+<audio id="audio" preload="auto" src="data:audio/mp4;base64,@@AUDIO@@"></audio></main>
+<script>
+const shots=@@DATA@@;
+const titles=['Chiếc bánh còn nóng','Tiệm Đồng Hồ','Một miếng duy nhất','Món quà chưa đến','Ngày bố về sớm','Mẩu giấy năm xưa','Ăn giúp con'];
+const $=x=>document.getElementById(x),a=$('audio'),list=$('list');
+let current=-1,repeat=false;
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':');
+const buttons=shots.map((s,i)=>{
+ if(i===0||s.part!==shots[i-1].part){const h=document.createElement('h3');h.textContent=s.part+' · '+titles[s.part-1];list.append(h)}
+ const b=document.createElement('button'),num=document.createElement('b'),line=document.createElement('span');
+ num.textContent=fmt(s.at);line.textContent=s.line||s.act;
+ b.append(num,line);b.onclick=()=>jump(i);list.append(b);return b
+});
+function paint(i){
+ if(i===current)return;
+ if(current>=0)buttons[current].classList.remove('on');
+ current=i;const s=shots[i];buttons[i].classList.add('on');
+ const item=buttons[i].getBoundingClientRect(),box=list.getBoundingClientRect();
+ if(item.top<box.top||item.bottom>box.bottom)list.scrollTop+=item.top-box.top-64;
+ $('shot').textContent='Cảnh '+s.id+' / 27   ·   '+titles[s.part-1];
+ $('role').textContent=s.role==='—'?'Không lời':s.role==='Kể'?'Người kể':s.role;
+ $('words').textContent=s.line||'…';
+ for(const key of ['act','sound'])$(key).textContent=s[key];
+}
+function play(){a.play().catch(()=>{$('toggle').textContent='Thử lại'})}
+function jump(i){i=Math.min(shots.length-1,Math.max(0,i));paint(i);a.currentTime=shots[i].at;play()}
+function tick(){
+ let t=a.currentTime;
+ if(repeat&&t>=shots[current].end){a.currentTime=shots[current].at;t=a.currentTime}
+ $('now').textContent=fmt(t);$('seek').value=t;
+ paint(Math.max(0,shots.findLastIndex(s=>s.at<=t+.0001)))
+}
+$('toggle').onclick=()=>a.paused?play():a.pause();
+$('next').onclick=()=>jump(current+1);$('prev').onclick=()=>jump(current-1);
+$('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',String(repeat=!repeat))};
+$('speed').onchange=e=>a.playbackRate=Number(e.target.value);
+$('seek').oninput=e=>{const t=Number(e.target.value);paint(shots.findLastIndex(s=>s.at<=t));a.currentTime=t;tick()};
+a.onplay=()=>$('toggle').textContent='Tạm dừng';a.onpause=()=>$('toggle').textContent='Phát';
+a.onended=()=>{if(repeat)jump(current)};a.ontimeupdate=tick;
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();$('toggle').click()}
+ if(e.key==='ArrowLeft')jump(current-1);if(e.key==='ArrowRight')jump(current+1)});
+paint(0);
+</script></body></html>

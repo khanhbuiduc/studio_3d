@@ -1,0 +1,15 @@
+{
+ "title":"Về kịp đón Tết",
+ "shots":[
+  {"frame":1,"camera":"track","motion":"run","title":"An về nhà"},
+  {"frame":95,"camera":"reverse","motion":"welcome","title":"Mẹ dang tay"},
+  {"frame":132,"camera":"wide","motion":"embrace","title":"Đoàn tụ"},
+  {"frame":236,"camera":"mother","motion":"hold","title":"Mẹ mỉm cười"},
+  {"frame":302,"camera":"close","motion":"relief","title":"Giọt nước mắt"}
+ ],
+ "voices":[
+  {"start":0.58,"text":["Đêm giao thừa,","An chạy ào","vào nhà."],"speaker":"Hải Đăng"},
+  {"start":5.52,"text":["Mẹ ơi,","con nhớ mẹ quá!"],"speaker":"Hải Đăng"},
+  {"start":10.36,"text":["Lần đầu tiên","sau ba năm,","mẹ đã về kịp","đón Tết."],"speaker":"Hải Đăng"}
+ ]
+}

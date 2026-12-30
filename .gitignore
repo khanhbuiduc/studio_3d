@@ -1,0 +1,11 @@
+frames/
+review/
+*.blend[0-9]*
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+/V3/clean/
+/V4/boards/
+/V4/render/Test-*.png

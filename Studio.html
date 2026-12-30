@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 3D · Phòng chiếu</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:30px clamp(14px,4vw,70px);max-width:1400px;font:16px/1.5 system-ui;background:#131a21;color:#f6f1de}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+header strong{font-size:22px;margin-right:auto}button,a{font:inherit;cursor:pointer;color:inherit;background:#253440;text-decoration:none;border:0;border-radius:8px;padding:10px 15px}
+button:hover,a:hover{background:#44596b}.on,.primary,.on:hover,.primary:hover{background:#ffd39b;color:#1a1c21}main{display:grid;grid-template-columns:minmax(260px,440px) 1fr;gap:clamp(22px,4vw,72px)}
+video{background:#050709;border-radius:16px;width:100%;height:100%;object-fit:contain;max-height:76vh;aspect-ratio:9/16}
+h1{font:600 clamp(30px,4vw,51px)/1.19 Georgia,serif;letter-spacing:-.5px;margin:15px 0}
+p{color:#b9c9d1;max-width:650px}small{letter-spacing:2px;color:#ffcb8c;font-weight:600}
+nav{display:flex;gap:9px;flex-wrap:wrap}ol{padding:0;list-style:none;margin-bottom:22px}li{border-top:1px solid #344454;display:flex;gap:10px;align-items:center}li button{flex:1;background:none;text-align:left}li span{color:#c4b097;font:14px monospace;margin-right:16px}li a{font-size:14px;background:none;color:#accaef}li.sel{background:#2a3944;border-radius:5px}
+h2{font-size:17px;font-weight:600;margin-top:30px}
+article{margin-top:24px}aside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}footer{font-size:13px;margin-top:32px;color:#adbdc9}
+@media(max-width:770px){main{display:block}video{max-height:60vh}section{margin-top:20px}header{gap:6px}header strong{width:100%}li button{padding-left:6px}li a{padding:6px}}
+</style></head><body><header><strong>Studio 3D &nbsp; / &nbsp; Phòng chiếu</strong><button id="b3" class="on">V3 · Phim</button><button id="b4">V4 · Đọc thử</button></header>
+<main><video id="screening" controls playsinline preload="metadata" src="V3/render/V3-mobile.mp4"></video><section>
+<small id="type"></small><h1 id="title"></h1><p id="desc"></p>
+<nav id="links"></nav><h2>Chuyển đến phân đoạn</h2><ol id="chapters"></ol>
+<aside id="resources"></aside></section></main><footer>Studio 3D · Thư viện ngoại tuyến. Giữ Studio.html cạnh hai thư mục V3 và V4.</footer>
+<script>
+const db=[
+{type:'HOẠT HÌNH 3D   /   01:50',title:'Người cuối cùng bạn ôm',desc:'An tìm cách giữ mẹ ở bên mình bằng một quy luật kỳ lạ của đêm giao thừa. Đang xem bản nhẹ 720p.',path:'V3/render/V3-mobile.mp4',starts:[0,15,28,45,63,80,98],chapters:['Quy luật giao thừa','Chú giao pizza','Điều ước của An','Một năm hạnh phúc','Biến cố','Cái ôm cuối cùng','Người ở lại'],links:[['Phim Full HD','V3/render/Nguoi-cuoi-cung-ban-om-V3.mp4'],['Kịch bản','V3/Kich-ban.md'],['32 cảnh','V3/render/Storyboard.jpg']],resources:[['Nguồn Blender và âm thanh','V3/render/V3-studio.zip'],['Phụ đề','V3/render/Loi-ke.srt'],['Hướng dẫn','V3/README.md']]},
+{type:'TIỀN KỲ   /   01:34',title:'Đơn hàng trễ mười năm',desc:'Một chiếc bánh pizza vẫn còn nóng sau mười năm chờ đợi. Bản đọc thử năm giọng, có chỉ dẫn dựng phim bằng chữ.',path:'V4/render/Doc-thu-V4.mp4',starts:[0,13.7,27,40.5,55,72,84],chapters:['Chiếc bánh còn nóng','Tiệm Đồng Hồ','Một miếng duy nhất','Món quà chưa đến','Ngày bố về sớm','Mẩu giấy năm xưa','Ăn giúp con'],links:[['Duyệt 27 cảnh','V4/render/Duyet-kich-ban.html'],['Kịch bản','V4/Kich-ban-V4.md'],['Lời đọc','V4/render/Doc-thu-V4.m4a']],resources:[['Gói tiền kỳ','V4/V4-preproduction.zip'],['Bảng cảnh quay','V4/render/Canh-quay.csv'],['Phụ đề','V4/render/V4.srt']]}];
+const get=id=>document.getElementById(id),video=get('screening');
+let index=-1;
+function link(label,url){const a=document.createElement('a');a.href=url;a.textContent=label;return a}
+function mark(){const j=db[index].starts.findLastIndex(t=>video.currentTime+.0001>=t);[...get('chapters').children].forEach((li,k)=>li.classList.toggle('sel',j===k))}
+function show(i){
+ if(i===index)return;index=i;const item=db[i];video.pause();video.src=item.path;
+ ['type','title','desc'].forEach(id=>get(id).textContent=item[id]);
+ ['links','resources'].forEach(id=>get(id).replaceChildren(...item[id].map(([l,u])=>link(l,u))));
+ get('links').firstChild.className='primary';
+ get('chapters').replaceChildren(...item.chapters.map((title,k)=>{
+ const li=document.createElement('li'),b=document.createElement('button'),span=document.createElement('span'),t=item.starts[k];
+ span.textContent=new Date(t*1000).toISOString().slice(14,t%1?21:19);
+ b.append(span,title);b.onclick=()=>{video.currentTime=t;video.play()};li.append(b);
+ if(!i)li.append(link('MP4','V3/parts/0'+(k+1)+'.mp4'));return li}));
+ get('b3').className=i?'':'on';get('b4').className=i?'on':'';mark()
+}
+get('b3').onclick=()=>show(0);get('b4').onclick=()=>show(1);video.ontimeupdate=mark;show(0)
+</script></body></html>
