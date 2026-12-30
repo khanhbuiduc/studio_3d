@@ -97,6 +97,8 @@ Thử yêu cầu sau trong Codex
 
 ## Kiểm tra sau khi cài
 
+Dùng `./studio doctor --core --check-hashes` để đối chiếu SHA-256 của video và ZIP với Git LFS. Tệp dựng lại tại chỗ có thể khác bản Git. Lệnh chỉ báo chênh lệch.
+
 Chạy `bash verify.sh` để kiểm tra bộ dựng, thư viện và ví dụ, không ghi đè phim có sẵn. Dùng `bash verify.sh --core --skip-media` nếu chỉ cài phần lõi. Nếu cài với --skip-media rồi muốn tải phim, chạy lại setup.sh không có tùy chọn này. Để dùng Git LFS nội bộ từ terminal, chạy `source config/env.sh` sau khi vào thư mục dự án.
 
 Đồng bộ Drive và Git là quy trình của trợ lý theo AGENTS.md khi có quyền truy cập, không phải tác vụ nền. Trên máy mới, đặt đích riêng với `git config --local studio.driveFolder 'URL_THƯ_MỤC_CỦA_BẠN'`. Không đưa thông tin xác thực vào mã nguồn.

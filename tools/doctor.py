@@ -1,4 +1,6 @@
 """Fail fast before rendering when a dependency or real media is absent."""
+import hashlib
+import json
 import importlib,sys,subprocess,os
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -18,6 +20,18 @@ def check_files():
     files=subprocess.check_output(['git','ls-files','*.mp4','*.zip'],text=True).splitlines()
     bad=[p for p in files if not Path(p).is_file() or Path(p).stat().st_size<512]
     if bad:raise ValueError('Thiếu dữ liệu LFS. Chạy lại setup.sh. '+str(bad))
+    if '--check-hashes' in sys.argv:
+        listing = subprocess.check_output(['git', 'lfs', 'ls-files', '--json', '--long'])
+        expected = {item['name']: item['oid'] for item in json.loads(listing)['files']}
+        changed = []
+        for name in files:
+            with Path(name).open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digest != expected.get(name):
+                changed.append(name)
+        if changed:
+            raise ValueError('Khác bản Git LFS, kiểm tra bản dựng lại hoặc tệp hỏng: ' + str(changed))
+        return f'{len(files)} tệp khớp SHA-256'
     return len(files)
 if '--skip-media' not in sys.argv:check('Git LFS',check_files)
 for f in ['Lato-Regular.ttf','Lato-Heavy.ttf']:
