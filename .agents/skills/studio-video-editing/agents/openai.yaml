@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dựng và kiểm tra phim"
+  short_description: "Dựng MP4, căn phụ đề và kiểm tra hình tiếng"
+  default_prompt: "Dùng $studio-video-editing để xuất bản xem thử 9:16 rồi kiểm tra đồng bộ âm thanh."

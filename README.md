@@ -59,3 +59,28 @@ Không có khóa dịch vụ trong kho. Quyền GitHub, Google Drive và ứng d
 ```
 
 Chạy kiểm thử với `source config/env.sh`, `"$PY" tests/test_project.py` và `blender -b --factory-startup -noaudio --python-exit-code 1 -P tests/library_blender.py`.
+
+## Kỹ năng AI cho Codex
+
+Mở gốc kho trong Codex. Các kỹ năng nằm trong [.agents/skills](.agents/skills), có lối tắt `skills/`. Chúng là hướng dẫn và quy trình cho trợ lý AI. Không kèm mô hình ngôn ngữ cục bộ. Nếu máy chưa nhận kỹ năng, mở lại dự án và yêu cầu trợ lý đọc SKILL.md tương ứng. Các lệnh dựng không phụ thuộc Codex.
+
+| Kỹ năng | Dùng khi |
+|---|---|
+| [studio-storytelling](.agents/skills/studio-storytelling/SKILL.md) | Viết lời, chia cảnh và kiểm tra nhịp kể |
+| [studio-character-design](.agents/skills/studio-character-design/SKILL.md) | Tạo hình, làm biến thể và giữ nhận diện nhân vật |
+| [studio-animation](.agents/skills/studio-animation/SKILL.md) | Tạo động tác, nét mặt, chỉnh tiếp xúc |
+| [studio-cinematography](.agents/skills/studio-cinematography/SKILL.md) | Đặt camera, kiểm tra bố cục dọc |
+| [studio-voice](.agents/skills/studio-voice/SKILL.md) | Đọc lời bằng giọng Việt, căn thời lượng |
+| [studio-sound-design](.agents/skills/studio-sound-design/SKILL.md) | Nhạc, hiệu ứng, cân bằng âm thanh |
+| [studio-video-editing](.agents/skills/studio-video-editing/SKILL.md) | Dựng, phụ đề, kiểm tra và sửa khung lỗi |
+| [studio-delivery](.agents/skills/studio-delivery/SKILL.md) | Kiểm tra bản giao và đồng bộ theo quyền đã cấp |
+
+Thử yêu cầu sau trong Codex
+
+> Dùng $studio-storytelling và $studio-animation tạo dự án moi-01, viết ba cảnh về Nam đi tìm chiếc khăn của mẹ, dựng thử có lời tiếng Việt. Dùng nhân vật và bối cảnh có sẵn.
+
+## Kiểm tra sau khi cài
+
+Chạy `bash verify.sh` để kiểm tra bộ dựng, thư viện và ví dụ, không ghi đè phim có sẵn. Dùng `bash verify.sh --core --skip-media` nếu chỉ cài phần lõi. Nếu cài với --skip-media rồi muốn tải phim, chạy lại setup.sh không có tùy chọn này. Để dùng Git LFS nội bộ từ terminal, chạy `source config/env.sh` sau khi vào thư mục dự án.
+
+Đồng bộ Drive và Git là quy trình của trợ lý theo AGENTS.md khi có quyền truy cập, không phải tác vụ nền. Trên máy mới, đặt đích riêng với `git config --local studio.driveFolder 'URL_THƯ_MỤC_CỦA_BẠN'`. Không đưa thông tin xác thực vào mã nguồn.

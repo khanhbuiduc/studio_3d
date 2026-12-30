@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lồng tiếng Việt"
+  short_description: "Tạo giọng Việt ngoại tuyến và đo độ dài câu đọc"
+  default_prompt: "Dùng $studio-voice để đọc thử câu thoại của hai nhân vật và kiểm tra thời lượng."

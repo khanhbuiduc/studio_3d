@@ -15,3 +15,14 @@ Thư mục gốc của kho này là `studio 3d/`. Lưu mọi tệp dự án tron
 - Chỉ đưa vào commit các tệp thuộc giai đoạn đó. Tôn trọng `.gitignore` và `.gitattributes`. Không đưa thông tin đăng nhập, khóa hoặc token vào kho.
 - Xác minh mã commit trên nhánh đích khớp với commit vừa push. Nếu không có thay đổi, kiểm tra trạng thái đồng bộ thay vì tạo commit rỗng.
 - Nếu push thất bại, giữ commit trên máy và báo rõ phần chưa đồng bộ. Không dùng force push để xử lý xung đột.
+
+## Kỹ năng trong kho
+
+Mở thư mục gốc Studio 3D trong Codex để dùng các kỹ năng ở `.agents/skills/`. Nếu hệ thống không liệt kê tự động, đọc SKILL.md của đúng kỹ năng trong thư mục này. Không cần cài vào thư mục Codex toàn máy. Chọn kỹ năng theo yêu cầu, không chạy cả quy trình chỉ vì người dùng hỏi một khâu.
+
+- Viết và chia cảnh dùng studio-storytelling.
+- Thiết kế nhân vật, diễn xuất và góc máy dùng studio-character-design, studio-animation, studio-cinematography.
+- Tạo lời và phối âm dùng studio-voice, studio-sound-design.
+- Xuất, kiểm tra, giao phim dùng studio-video-editing và studio-delivery.
+
+Dùng `./studio` hoặc `source config/env.sh` rồi `"$PY"` để dùng đúng môi trường. Thử nghiệm nằm trong .work. Không đồng bộ các lần chạy thử không được chọn làm bản phát hành.

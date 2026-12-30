@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thiết kế âm thanh"
+  short_description: "Phối nhạc, tiếng động và khoảng lặng theo cảnh"
+  default_prompt: "Dùng $studio-sound-design để phối tiếng chuông cửa và nhạc dưới lời kể."

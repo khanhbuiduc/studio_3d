@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chuyển động và diễn xuất"
+  short_description: "Dàn động tác, ánh mắt và tiếp xúc giữa nhân vật"
+  default_prompt: "Dùng $studio-animation để chỉnh chuyển động chạy rồi ôm trong một cảnh gia đình."

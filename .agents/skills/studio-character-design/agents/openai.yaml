@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thiết kế nhân vật"
+  short_description: "Thiết kế nhân vật khối và giữ nhận diện qua cảnh"
+  default_prompt: "Dùng $studio-character-design để thiết kế hai phiên bản của cùng nhân vật ở hai độ tuổi."

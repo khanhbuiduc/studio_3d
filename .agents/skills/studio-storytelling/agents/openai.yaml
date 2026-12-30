@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kịch bản phim ngắn"
+  short_description: "Viết kịch bản theo cảnh và căn thời lượng thoại"
+  default_prompt: "Dùng $studio-storytelling để viết một phim 30 giây về một chiếc vé bị bỏ quên."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Góc máy phim dọc"
+  short_description: "Chọn góc máy dọc và bố cục theo hướng chuyển động"
+  default_prompt: "Dùng $studio-cinematography để lên góc máy cho một cuộc gặp bất ngờ ngoài phố."

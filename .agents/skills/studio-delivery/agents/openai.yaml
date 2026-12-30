@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bàn giao Studio 3D"
+  short_description: "Kiểm tra bản xuất và đồng bộ Git LFS cùng Google Drive"
+  default_prompt: "Dùng $studio-delivery để kiểm tra bản xuất và đồng bộ đúng thư mục dự án."
