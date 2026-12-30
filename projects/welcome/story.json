@@ -1,0 +1,19 @@
+{
+  "title": "Về nhà",
+  "fps": 15,
+  "width": 540,
+  "music": "home",
+  "shots": [
+    {
+      "frames": 36, "set": "city", "camera": [0.5,-6.6,1.6], "to": [0.25,-4.7,1.9], "target": [0,0,1.83],
+      "actors": [{"id":"an","motion":"run","mood":0.2,"at":[0,1.8,0],"to":[0,0,0]}],
+      "effects": [[0.12,"step"],[0.37,"step"],[0.62,"step"],[0.87,"step"],[1.12,"step"],[1.37,"step"],[1.62,"step"],[1.87,"step"]],
+      "text": "An chạy ào vào nhà.", "voice": "Hải Đăng"
+    },
+    {
+      "frames": 42, "set": "home", "camera": [0,-7.2,2.4], "to": [0.25,-6.6,1.8], "target":[0,0,1.72],
+      "actors": [{"id":"an","motion":"wave","mood":1,"at":[-0.83,0,0],"yaw":12},{"id":"mother","motion":"wave","mood":1,"at":[0.86,0.15,0],"yaw":-12}],
+      "effects": [[0,"magic"]], "text":"Mẹ đã về!", "voice":"Hải Đăng"
+    }
+  ]
+}

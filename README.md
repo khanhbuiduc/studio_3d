@@ -43,3 +43,19 @@ Các lệnh dựng từng tập có thể ghi lại kết quả cùng tên. Sao 
 Bộ cài đặt công cụ ở .runtime, thư viện Python ở .venv và trọng số ở models/cache. Ba thư mục này không đưa lên Git. Lần đầu setup tải [Blender](https://download.blender.org/release/Blender5.3/), [uv](https://pypi.org/project/uv/), [FFmpeg và FFprobe](https://www.npmjs.com/package/@remotion/compositor-linux-x64-gnu), [Git LFS](https://github.com/git-lfs/git-lfs) nếu thiếu, [VieNeu](https://pypi.org/project/vieneu/3.8.3/), [VieNeu Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) và [MOSS](https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX). Mỗi thành phần giữ giấy phép riêng. Font Lato đi kèm giấy phép OFL trong assets/fonts.
 
 Không có khóa dịch vụ trong kho. Quyền GitHub, Google Drive và ứng dụng chạy kỹ năng AI thuộc người dùng từng máy. Dựng phim cục bộ không cần tài khoản Drive hoặc API AI trả phí.
+
+## Thử một cảnh mới
+
+![Về nhà](projects/welcome/preview.jpg)
+
+[Video mẫu 5,2 giây](projects/welcome/preview.mp4) · [Hướng dẫn JSON](projects/README.md) · [Thư viện](assets/README.md)
+
+```bash
+./studio assets
+./studio validate welcome
+./studio render welcome
+# Nếu dùng setup.sh --core
+./studio render welcome --no-voice
+```
+
+Chạy kiểm thử với `source config/env.sh`, `"$PY" tests/test_project.py` và `blender -b --factory-startup -noaudio --python-exit-code 1 -P tests/library_blender.py`.

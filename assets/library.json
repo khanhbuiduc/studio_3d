@@ -1,0 +1,142 @@
+{
+  "an": {
+    "path": "characters/an.blend",
+    "title": "An",
+    "collection": "Studio · an",
+    "objects": 69,
+    "category": "characters"
+  },
+  "mother": {
+    "path": "characters/mother.blend",
+    "title": "Mẹ",
+    "collection": "Studio · mother",
+    "objects": 71,
+    "category": "characters"
+  },
+  "nam": {
+    "path": "characters/nam.blend",
+    "title": "Nam",
+    "collection": "Studio · nam",
+    "objects": 72,
+    "category": "characters"
+  },
+  "courier": {
+    "path": "characters/courier.blend",
+    "title": "Pizza",
+    "collection": "Studio · courier",
+    "objects": 77,
+    "category": "characters"
+  },
+  "doctor": {
+    "path": "characters/doctor.blend",
+    "title": "Bác sĩ",
+    "collection": "Studio · doctor",
+    "objects": 110,
+    "category": "characters"
+  },
+  "memory": {
+    "path": "characters/memory.blend",
+    "title": "Mẹ • ký ức",
+    "collection": "Studio · memory",
+    "objects": 71,
+    "category": "characters"
+  },
+  "city": {
+    "path": "environments/city.blend",
+    "title": "city",
+    "collection": "Studio · city",
+    "objects": 108,
+    "category": "environments"
+  },
+  "beach": {
+    "path": "environments/beach.blend",
+    "title": "beach",
+    "collection": "Studio · beach",
+    "objects": 9,
+    "category": "environments"
+  },
+  "door": {
+    "path": "environments/door.blend",
+    "title": "door",
+    "collection": "Studio · door",
+    "objects": 32,
+    "category": "environments"
+  },
+  "class": {
+    "path": "environments/class.blend",
+    "title": "class",
+    "collection": "Studio · class",
+    "objects": 15,
+    "category": "environments"
+  },
+  "bath": {
+    "path": "environments/bath.blend",
+    "title": "bath",
+    "collection": "Studio · bath",
+    "objects": 47,
+    "category": "environments"
+  },
+  "home": {
+    "path": "environments/home.blend",
+    "title": "home",
+    "collection": "Studio · home",
+    "objects": 81,
+    "category": "environments"
+  },
+  "shop": {
+    "path": "environments/shop.blend",
+    "title": "shop",
+    "collection": "Studio · shop",
+    "objects": 75,
+    "category": "environments"
+  },
+  "calendar": {
+    "path": "environments/calendar.blend",
+    "title": "calendar",
+    "collection": "Studio · calendar",
+    "objects": 8,
+    "category": "environments"
+  },
+  "kitchen": {
+    "path": "environments/kitchen.blend",
+    "title": "kitchen",
+    "collection": "Studio · kitchen",
+    "objects": 31,
+    "category": "environments"
+  },
+  "park": {
+    "path": "environments/park.blend",
+    "title": "park",
+    "collection": "Studio · park",
+    "objects": 78,
+    "category": "environments"
+  },
+  "rain": {
+    "path": "environments/rain.blend",
+    "title": "rain",
+    "collection": "Studio · rain",
+    "objects": 11,
+    "category": "environments"
+  },
+  "bedroom": {
+    "path": "environments/bedroom.blend",
+    "title": "bedroom",
+    "collection": "Studio · bedroom",
+    "objects": 71,
+    "category": "environments"
+  },
+  "ward": {
+    "path": "environments/ward.blend",
+    "title": "ward",
+    "collection": "Studio · ward",
+    "objects": 81,
+    "category": "environments"
+  },
+  "corridor": {
+    "path": "environments/corridor.blend",
+    "title": "corridor",
+    "collection": "Studio · corridor",
+    "objects": 9,
+    "category": "environments"
+  }
+}

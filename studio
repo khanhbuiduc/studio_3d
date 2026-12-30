@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+source config/env.sh
+[[ -x "$PY" ]] || { echo 'Chạy bash setup.sh trước.' >&2; exit 1; }
+mkdir -p .work
+case "${1:-help}" in
+ doctor) shift;exec "$PY" tools/doctor.py "$@";;
+ speak) shift;exec "$PY" engine/tts/speak.py "$@";;
+ new|validate|scene|render) exec "$PY" tools/project.py "$@";;
+ assets) exec "$PY" -c 'import json,pathlib; p=pathlib.Path("assets");print(*(k+" • "+v["category"] for k,v in json.load(open(p/"library.json")).items()),sep="\n");print("Motions:",*json.load(open(p/"animations/poses.json")));print("Audio:",*sorted(x.stem for x in p.glob("*/*.wav")))';;
+ *) echo 'studio doctor [--core] [--skip-media] | assets | speak TEXT PATH | new NAME | validate NAME | scene NAME | render NAME [--no-voice]';;
+esac
