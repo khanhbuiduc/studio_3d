@@ -19,6 +19,8 @@ public class Main extends Activity {
     TextView hardware, heading, detail;
     Button action, stop;
     ProgressBar progress;
+    LinearLayout controls;
+    JSONObject paired;
     int index;
     boolean scanning;
 
@@ -65,13 +67,18 @@ public class Main extends Activity {
         action.setTextColor(0xffffffff);
         stop = button("Dừng dò");
         stop.setVisibility(android.view.View.GONE);
+        controls = new LinearLayout(this);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        panel.addView(controls);
         stop.setOnClickListener(v -> finishScan("Đã dừng dò."));
         action.setOnClickListener(v -> {
             if (scanning) {
                 String model = signals.get(index).optString("model");
                 getPreferences(0).edit().putString("model", model).apply();
-                finishScan("Bạn đã xác nhận mã " + model + ". Lần sau ứng dụng sẽ thử mã này trước.");
+                paired = signals.get(index);
+                finishScan("");
             } else {
+                controls.setVisibility(android.view.View.GONE);
                 index = 0;
                 scanning = true;
                 stop.setVisibility(android.view.View.VISIBLE);
@@ -99,9 +106,11 @@ public class Main extends Activity {
                     boolean supported = ranges == null || ranges.length == 0;
                     if (ranges != null) for (ConsumerIrManager.CarrierFrequencyRange r : ranges)
                         supported |= r.getMinFrequency() <= s.getInt("hz") && s.getInt("hz") <= r.getMaxFrequency();
+                    if (supported && saved.equals(s.getString("model"))) paired = s;
                     if (supported) signals.add(saved.equals(s.getString("model")) ? 0 : signals.size(), s);
                 }
             }
+            if (paired != null) finishScan("");
             progress.setMax(signals.size());
             if (signals.isEmpty()) throw new IllegalStateException();
         } catch (Exception e) {
@@ -117,10 +126,7 @@ public class Main extends Activity {
         }
         try {
             JSONObject signal = signals.get(index);
-            JSONArray data = signal.getJSONArray("pulses");
-            int[] pulses = new int[data.length()];
-            for (int i = 0; i < pulses.length; i++) pulses[i] = data.getInt(i);
-            ir.transmit(signal.getInt("hz"), pulses);
+            sendSignal(signal);
             heading.setText("Đang dò điều hòa");
             detail.setText("Mã " + (index + 1) + "/" + signals.size() + " · " + signal.getString("model") +
                 "\nChạm xác nhận khi máy kêu bíp, bật hoặc tắt.");
@@ -128,6 +134,44 @@ public class Main extends Activity {
             timer.postDelayed(() -> { index++; transmit(); }, 5000);
         } catch (Exception e) {
             finishScan("Điện thoại gặp lỗi khi phát tín hiệu. Bạn có thể thử lại.");
+        }
+    }
+
+    void sendSignal(JSONObject signal) throws JSONException {
+        JSONArray data = signal.getJSONArray("pulses");
+        int[] pulses = new int[data.length()];
+        for (int i = 0; i < pulses.length; i++) pulses[i] = data.getInt(i);
+        ir.transmit(signal.getInt("hz"), pulses);
+    }
+
+    void showRemote(String message) {
+        heading.setText("Điều khiển điều hòa");
+        String model = paired.optString("model").replace('_', ' ');
+        detail.setText(message.isEmpty() ? model : model + "\n" + message);
+        controls.removeAllViews();
+        controls.setVisibility(android.view.View.VISIBLE);
+        JSONArray commands = paired.optJSONArray("commands");
+        LinearLayout row = null;
+        for (int i = 0; i < commands.length(); i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(this);
+                controls.addView(row);
+            }
+            JSONObject command = commands.optJSONObject(i);
+            String name = command.optString("label");
+            Button key = new Button(this);
+            key.setAllCaps(false);
+            key.setMinHeight(dp(52));
+            key.setText(name);
+            row.addView(key, new LinearLayout.LayoutParams(0, -2, 1));
+            key.setOnClickListener(v -> {
+                try {
+                    sendSignal(command);
+                    detail.setText(model + "\nĐã gửi lệnh " + name);
+                } catch (Exception e) {
+                    detail.setText(model + "\nPhát lệnh thất bại. Hãy thử lại.");
+                }
+            });
         }
     }
 
@@ -139,6 +183,7 @@ public class Main extends Activity {
         action.setText("Dò lại điều hòa");
         stop.setVisibility(android.view.View.GONE);
         progress.setVisibility(android.view.View.GONE);
+        if (paired != null) showRemote(message);
     }
 
     @Override protected void onPause() {
