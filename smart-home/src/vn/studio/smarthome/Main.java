@@ -13,7 +13,7 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 public class Main extends Activity {
-    private static final int INK = 0xff133a40, TEAL = 0xff006d71, PAPER = 0xfff3f7f6;
+    private static final int INK = 0xff211d19, ACCENT = 0xffb84c08, PAPER = 0xfffff6ed;
     private ConsumerIrManager ir;
     private JSONObject signals;
     private LinearLayout panel;
@@ -25,7 +25,7 @@ public class Main extends Activity {
 
     private void refreshPower() {
         String next = lastPowerOn ? "Tắt" : "Bật";
-        powerButton.setText("⏻\n" + next);
+        powerButton.setText("⏻");
         powerButton.setContentDescription(next + " điều hòa");
     }
 
@@ -35,19 +35,19 @@ public class Main extends Activity {
         send(capture, turnOn ? "Bật" : "Tắt", temperature, mode, turnOn);
     }
 
-    private void addPowerButton() {
+    private void addPowerButton(LinearLayout header) {
         powerButton = new Button(this);
         GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(TEAL);
+        circle.setColor(ACCENT);
         powerButton.setBackground(new RippleDrawable(ColorStateList.valueOf(0x55ffffff), circle, null));
         powerButton.setTextColor(-1);
-        powerButton.setTextSize(19);
+        powerButton.setTextSize(28);
         powerButton.setAllCaps(false);
         powerButton.setPadding(0, 0, 0, 0);
-        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(84), dp(84));
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(56), dp(56));
         size.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-        panel.addView(powerButton, size);
+        header.addView(powerButton, size);
         powerButton.setEnabled(ready);
         lastPowerOn = getPreferences(0).getBoolean("lastPowerOn", false);
         refreshPower();
@@ -64,12 +64,12 @@ public class Main extends Activity {
     private final Button[] modeKeys = new Button[MODES.length];
 
     private void refreshDisplay() {
-        display.setText(temperature + " °C   ·   " + MODES[mode]);
+        display.setText(temperature + "°C");
         for (int i = 0; i < modeKeys.length; i++) {
             Button button = modeKeys[i];
             if (button == null) continue;
             button.setSelected(i == mode);
-            button.setBackgroundTintList(ColorStateList.valueOf(i == mode ? TEAL : -1));
+            style(button, i == mode ? ACCENT : PAPER, 15);
             button.setTextColor(i == mode ? -1 : INK);
         }
     }
@@ -104,54 +104,66 @@ public class Main extends Activity {
         return Math.round(n * getResources().getDisplayMetrics().density);
     }
 
-    private TextView label(String value, int size, boolean bold) {
+    private TextView label(LinearLayout parent, String value, int size, boolean bold) {
         TextView text = new TextView(this);
         text.setText(value);
         text.setTextSize(size);
         text.setTextColor(INK);
         if (bold) text.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        panel.addView(text);
+        parent.addView(text);
         return text;
     }
 
-    private void section(String title) {
-        label(title, 16, true).setPadding(0, dp(16), 0, dp(4));
-    }
-
-    private void pair(String left, String leftCode, String right, String rightCode) {
-        LinearLayout row = new LinearLayout(this);
-        panel.addView(row);
-        key(row, left, leftCode);
-        if (rightCode != null) key(row, right, rightCode);
-    }
-
-    private void key(LinearLayout row, String title, String code) {
-        Button key = new Button(this);
-        key.setText(title);
-        key.setAllCaps(false);
-        key.setTextSize(16);
-        boolean primary = code.equals("POWER_ON");
-        key.setTextColor(primary ? -1 : INK);
+    private void style(Button key, int fill, int radius) {
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(14));
-        bg.setColor(primary ? TEAL : -1);
-        bg.setStroke(dp(1), 0xffc8dad8);
-        key.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33228585), bg, null));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-        params.setMargins(dp(2),dp(3),dp(2),dp(3));
-        key.setMinHeight(dp(50));
-        row.addView(key, params);
-        key.setEnabled(ready && signals.has(code));
-        key.setAlpha(key.isEnabled() ? 1f : .5f);
-        key.setOnClickListener(v -> {
-            int degrees = temperature;
-            if (code.equals("TEMP+")) degrees++;
-            if (code.equals("TEMP-")) degrees--;
+        bg.setCornerRadius(dp(radius));
+        bg.setColor(fill);
+        bg.setStroke(dp(1), fill == ACCENT ? ACCENT : 0xffd9c6b5);
+        key.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22bb580a), bg, null));
+        key.setStateListAnimator(null);
+    }
+
+    private Button button(String name) {
+        Button b = new Button(this);
+        b.setText(name);
+        b.setAllCaps(false);
+        b.setTextColor(INK);
+        b.setTextSize(16);
+        b.setPadding(dp(4), 0, dp(4), 0);
+        style(b, PAPER, 14);
+        return b;
+    }
+
+    private void tempKey(LinearLayout row, int delta) {
+        Button b = button(delta > 0 ? "+" : "−");
+        b.setContentDescription(delta > 0 ? "Tăng nhiệt độ" : "Giảm nhiệt độ");
+        b.setTextSize(29);
+        style(b, PAPER, 28);
+        b.setEnabled(ready);
+        row.addView(b, dp(52), dp(52));
+        b.setOnClickListener(v -> {
+            int degrees = temperature + delta;
             if (degrees < 16 || degrees > 30) {
                 status.setText("Khoảng nhiệt độ đặt: 16–30 °C.");
                 return;
             }
-            send(code, title, degrees, mode, true);
+            send(delta > 0 ? "TEMP+" : "TEMP-", degrees + " °C", degrees, mode, true);
+        });
+    }
+
+    private void actionRow(String title, String[] names, String[] codes) {
+        Button b = button(title + "   ›");
+        b.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
+        b.setPadding(dp(16), 0, dp(16), 0);
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, dp(52));
+        size.topMargin = dp(8);
+        panel.addView(b, size);
+        b.setEnabled(ready);
+        b.setOnClickListener(v -> {
+            if (codes.length == 1) send(codes[0], names[0], temperature, mode, true);
+            else new android.app.AlertDialog.Builder(this).setTitle(title)
+                .setItems(names, (dialog, i) -> send(codes[i], names[i], temperature, mode, true))
+                .setNegativeButton("Đóng", null).show();
         });
     }
 
@@ -176,41 +188,38 @@ public class Main extends Activity {
         }
     }
 
-    private void modeRow(int first, int second) {
+    private void modeRow() {
         LinearLayout row = new LinearLayout(this);
         panel.addView(row);
-        for (int choice : new int[]{first, second}) {
-            Button button = new Button(this);
-            modeKeys[choice] = button;
-            button.setText(MODES[choice]);
-            button.setAllCaps(false);
-            button.setEnabled(ready);
-            button.setMinHeight(dp(50));
-            row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
-            button.setOnClickListener(v -> send("MODE", MODES[choice], temperature, choice, true));
+        String[] icons = {"❄", "♢", "⟳", "☀"};
+        for (int choice : new int[]{2, 0, 1, 3}) {
+            Button b = button(icons[choice] + "\n" + MODES[choice].split(" ")[0]);
+            modeKeys[choice] = b;
+            b.setContentDescription(MODES[choice]);
+            b.setEnabled(ready);
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, dp(64), 1);
+            size.setMargins(dp(2), dp(6), dp(2), dp(4));
+            row.addView(b, size);
+            b.setOnClickListener(v -> send("MODE", MODES[choice], temperature, choice, true));
         }
     }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(INK);
+        getWindow().setStatusBarColor(PAPER);
+        getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(PAPER);
         panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20), dp(22), dp(20), dp(24));
+        panel.setPadding(dp(16), dp(16), dp(16), dp(16));
         scroll.addView(panel);
         setContentView(scroll);
-        label("Panasonic", 32, true);
-        label("Điều hòa  /  CWA75C4179", 17, false);
         temperature = getPreferences(0).getInt("degrees", 24);
         mode = getPreferences(0).getInt("mode", 0);
-        section("Cài đặt trên điều khiển");
-        display = label("", 30, true);
-        display.setTextColor(TEAL);
-        refreshDisplay();
-        status = label("", 15, false);
-        status.setPadding(0, dp(8), 0, dp(4));
+        status = new TextView(this);
+        status.setTextColor(INK);
+        status.setPadding(0, dp(8), 0, 0);
         status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
         try (InputStream stream = getAssets().open("signals.json");
              Scanner reader = new Scanner(stream, "UTF-8")) {
@@ -221,20 +230,40 @@ public class Main extends Activity {
         } catch (Exception e) {
             status.setText("Không thể khởi tạo điều khiển.");
         }
-        section("Nguồn");
-        addPowerButton();
-        section("Nhiệt độ");
-        pair("−  Giảm nhiệt", "TEMP-", "+  Tăng nhiệt", "TEMP+");
-        section("Chế độ");
-        modeRow(2, 0);
-        modeRow(1, 3);
+        LinearLayout header = new LinearLayout(this);
+        panel.addView(header);
+        LinearLayout brand = new LinearLayout(this);
+        brand.setOrientation(LinearLayout.VERTICAL);
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        label(brand, "Panasonic", 32, true);
+        label(brand, "CWA75C4179", 16, false);
+        addPowerButton(header);
+
+        ImageView hero = new ImageView(this);
+        try (InputStream asset = getAssets().open("panasonic.webp")) {
+            hero.setImageBitmap(android.graphics.BitmapFactory.decodeStream(asset));
+            hero.setAdjustViewBounds(true);
+            panel.addView(hero, -1, -2);
+        } catch (java.io.IOException ignored) {
+            // All controls remain available if the decorative asset is missing.
+        }
+        label(panel, "Nhiệt độ đặt", 17, true).setGravity(android.view.Gravity.CENTER);
+        LinearLayout thermostat = new LinearLayout(this);
+        thermostat.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        panel.addView(thermostat);
+        tempKey(thermostat, -1);
+        display = label(thermostat, "", 56, true);
+        display.setGravity(android.view.Gravity.CENTER);
+        display.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+        tempKey(thermostat, 1);
+        label(panel, "Chế độ", 20, true).setPadding(0, dp(10), 0, 0);
+        modeRow();
         refreshDisplay();
-        section("Luồng gió");
-        pair("Tốc độ quạt", "FAN SPD", null, null);
-        pair("Cánh gió lên", "AIR SWG UP", "Cánh gió xuống", "AIR SWG DWN");
-        section("Tiện ích");
-        pair("ECONAVI", "ECONAVI", "Auto Comfort", "AUTO/COMFORT");
-        pair("Nano-G", "NANO-G", "Mild Dry Cool", "MILD DRY COOL");
-        pair("Powerful / Quiet", "PWR QUIET", null, null);
+        actionRow("Tốc độ quạt", new String[]{"Tốc độ quạt"}, new String[]{"FAN SPD"});
+        actionRow("Hướng gió", new String[]{"Cánh gió lên", "Cánh gió xuống"},
+            new String[]{"AIR SWG UP", "AIR SWG DWN"});
+        actionRow("Tiện ích", new String[]{"ECONAVI", "Auto Comfort", "Nano-G", "Mild Dry Cool", "Powerful / Quiet"},
+            new String[]{"ECONAVI", "AUTO/COMFORT", "NANO-G", "MILD DRY COOL", "PWR QUIET"});
+        panel.addView(status);
     }
 }
