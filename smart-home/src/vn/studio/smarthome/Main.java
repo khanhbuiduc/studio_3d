@@ -20,12 +20,11 @@ public class Main extends Activity {
     private TextView status;
     private boolean ready;
     private TextView display;
-    private Button powerButton;
+    private ImageButton powerButton;
     private boolean lastPowerOn;
 
     private void refreshPower() {
         String next = lastPowerOn ? "Tắt" : "Bật";
-        powerButton.setText("⏻");
         powerButton.setContentDescription(next + " điều hòa");
     }
 
@@ -36,14 +35,13 @@ public class Main extends Activity {
     }
 
     private void addPowerButton(LinearLayout header) {
-        powerButton = new Button(this);
+        powerButton = new ImageButton(this);
+        powerButton.setImageResource(R.drawable.power);
+        powerButton.setScaleType(ImageView.ScaleType.CENTER);
         GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
         circle.setColor(ACCENT);
         powerButton.setBackground(new RippleDrawable(ColorStateList.valueOf(0x55ffffff), circle, null));
-        powerButton.setTextColor(-1);
-        powerButton.setTextSize(28);
-        powerButton.setAllCaps(false);
         powerButton.setPadding(0, 0, 0, 0);
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(56), dp(56));
         size.gravity = android.view.Gravity.CENTER_HORIZONTAL;
