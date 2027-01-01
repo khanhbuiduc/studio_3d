@@ -19,6 +19,40 @@ public class Main extends Activity {
     private LinearLayout panel;
     private TextView status;
     private boolean ready;
+    private TextView display;
+    private int temperature, mode;
+    private static final String[] MODES = {"Làm lạnh", "Hút ẩm", "Tự động"};
+    private static final int[] MODE_BITS = {3, 2, 0};
+
+    private void refreshDisplay() {
+        display.setText(temperature + " °C   ·   " + MODES[mode]);
+    }
+
+    // The second Panasonic frame starts at pulse 132. Each byte has eight
+    // mark/space pairs, least significant bit first.
+    private static int readByte(int[] pulses, int index) {
+        int value = 0;
+        for (int bit = 0; bit < 8; bit++) {
+            if (pulses[135 + 16 * index + 2 * bit] > 800) value |= 1 << bit;
+        }
+        return value;
+    }
+
+    private static void writeByte(int[] pulses, int index, int value) {
+        for (int bit = 0; bit < 8; bit++) {
+            pulses[135 + 16 * index + 2 * bit] = (value & (1 << bit)) == 0 ? 450 : 1300;
+        }
+    }
+
+    static void configure(int[] pulses, int degrees, int modeBits, boolean power) {
+        if (pulses.length != 439) return; // Short accessory commands have no thermostat fields.
+        int flags = (readByte(pulses, 5) & 0x0e) | (modeBits << 4);
+        writeByte(pulses, 5, flags | (power ? 1 : 0));
+        writeByte(pulses, 6, (readByte(pulses, 6) & 0xc1) | (degrees << 1));
+        int sum = 0;
+        for (int i = 0; i < 18; i++) sum += readByte(pulses, i);
+        writeByte(pulses, 18, sum & 255);
+    }
 
     private int dp(int n) {
         return Math.round(n * getResources().getDisplayMetrics().density);
@@ -64,16 +98,42 @@ public class Main extends Activity {
         key.setEnabled(ready && signals.has(code));
         key.setAlpha(key.isEnabled() ? 1f : .5f);
         key.setOnClickListener(v -> {
-            try {
-                JSONArray pattern = signals.getJSONArray(code);
-                int[] pulses = new int[pattern.length()];
-                for (int i = 0; i < pulses.length; i++) pulses[i] = pattern.getInt(i);
-                ir.transmit(38000, pulses);
-                status.setText("Đã gửi · " + title);
-            } catch (Exception e) {
-                status.setText("Phát lệnh thất bại. Hãy thử lại.");
+            if (code.equals("MODE")) {
+                new android.app.AlertDialog.Builder(this).setTitle("Chọn chế độ")
+                    .setSingleChoiceItems(MODES, mode, (dialog, choice) -> {
+                        dialog.dismiss();
+                        send(code, MODES[choice], temperature, choice);
+                    }).setNegativeButton("Đóng", null).show();
+                return;
             }
+            int degrees = temperature;
+            if (code.equals("TEMP+")) degrees++;
+            if (code.equals("TEMP-")) degrees--;
+            if (degrees < 16 || degrees > 30) {
+                status.setText("Khoảng nhiệt độ đặt: 16–30 °C.");
+                return;
+            }
+            send(code, title, degrees, mode);
         });
+    }
+
+    private void send(String code, String title, int degrees, int choice) {
+        try {
+            JSONArray pattern = signals.getJSONArray(code);
+            int[] pulses = new int[pattern.length()];
+            for (int i = 0; i < pulses.length; i++) pulses[i] = pattern.getInt(i);
+            configure(pulses, degrees, MODE_BITS[choice], !code.equals("Off"));
+            ir.transmit(38000, pulses);
+            if (pulses.length == 439) {
+                temperature = degrees;
+                mode = choice;
+                getPreferences(0).edit().putInt("degrees", degrees).putInt("mode", choice).apply();
+                refreshDisplay();
+            }
+            status.setText("Đã gửi · " + title);
+        } catch (Exception e) {
+            status.setText("Phát lệnh thất bại. Hãy thử lại.");
+        }
     }
 
     @Override public void onCreate(Bundle state) {
@@ -88,6 +148,12 @@ public class Main extends Activity {
         setContentView(scroll);
         label("Panasonic", 32, true);
         label("Điều hòa  /  CWA75C4179", 17, false);
+        temperature = getPreferences(0).getInt("degrees", 24);
+        mode = getPreferences(0).getInt("mode", 0);
+        section("Cài đặt trên điều khiển");
+        display = label("", 30, true);
+        display.setTextColor(TEAL);
+        refreshDisplay();
         status = label("", 15, false);
         status.setPadding(0, dp(8), 0, dp(4));
         status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
