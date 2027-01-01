@@ -20,6 +20,44 @@ public class Main extends Activity {
     private TextView status;
     private boolean ready;
     private TextView display;
+    private Button powerButton;
+    private boolean lastPowerOn;
+
+    private void refreshPower() {
+        String next = lastPowerOn ? "Tắt" : "Bật";
+        powerButton.setText("⏻\n" + next);
+        powerButton.setContentDescription(next + " điều hòa");
+    }
+
+    private void sendPower(boolean turnOn) {
+        // The capture names are reversed on this remote: Off carries the ON bit.
+        String capture = turnOn ? "Off" : "POWER_ON";
+        send(capture, turnOn ? "Bật" : "Tắt", temperature, mode, turnOn);
+    }
+
+    private void addPowerButton() {
+        powerButton = new Button(this);
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(TEAL);
+        powerButton.setBackground(new RippleDrawable(ColorStateList.valueOf(0x55ffffff), circle, null));
+        powerButton.setTextColor(-1);
+        powerButton.setTextSize(19);
+        powerButton.setAllCaps(false);
+        powerButton.setPadding(0, 0, 0, 0);
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(84), dp(84));
+        size.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+        panel.addView(powerButton, size);
+        powerButton.setEnabled(ready);
+        lastPowerOn = getPreferences(0).getBoolean("lastPowerOn", false);
+        refreshPower();
+        powerButton.setOnClickListener(v -> sendPower(!lastPowerOn));
+        powerButton.setOnLongClickListener(v -> {
+            new android.app.AlertDialog.Builder(this).setTitle("Gửi lệnh nguồn")
+                .setItems(new String[]{"Bật", "Tắt"}, (dialog, choice) -> sendPower(choice == 0)).show();
+            return true;
+        });
+    }
     private int temperature, mode;
     private static final String[] MODES = {"Làm lạnh", "Hút ẩm", "Tự động"};
     private static final int[] MODE_BITS = {3, 2, 0};
@@ -102,7 +140,7 @@ public class Main extends Activity {
                 new android.app.AlertDialog.Builder(this).setTitle("Chọn chế độ")
                     .setSingleChoiceItems(MODES, mode, (dialog, choice) -> {
                         dialog.dismiss();
-                        send(code, MODES[choice], temperature, choice);
+                        send(code, MODES[choice], temperature, choice, true);
                     }).setNegativeButton("Đóng", null).show();
                 return;
             }
@@ -113,21 +151,23 @@ public class Main extends Activity {
                 status.setText("Khoảng nhiệt độ đặt: 16–30 °C.");
                 return;
             }
-            send(code, title, degrees, mode);
+            send(code, title, degrees, mode, true);
         });
     }
 
-    private void send(String code, String title, int degrees, int choice) {
+    private void send(String code, String title, int degrees, int choice, boolean power) {
         try {
             JSONArray pattern = signals.getJSONArray(code);
             int[] pulses = new int[pattern.length()];
             for (int i = 0; i < pulses.length; i++) pulses[i] = pattern.getInt(i);
-            configure(pulses, degrees, MODE_BITS[choice], !code.equals("Off"));
+            configure(pulses, degrees, MODE_BITS[choice], power);
             ir.transmit(38000, pulses);
             if (pulses.length == 439) {
                 temperature = degrees;
                 mode = choice;
-                getPreferences(0).edit().putInt("degrees", degrees).putInt("mode", choice).apply();
+                lastPowerOn = power;
+                refreshPower();
+                getPreferences(0).edit().putBoolean("lastPowerOn", power).putInt("degrees", degrees).putInt("mode", choice).apply();
                 refreshDisplay();
             }
             status.setText("Đã gửi · " + title);
@@ -167,7 +207,7 @@ public class Main extends Activity {
             status.setText("Không thể khởi tạo điều khiển.");
         }
         section("Nguồn");
-        pair("Bật", "POWER_ON", "Tắt", "Off");
+        addPowerButton();
         section("Nhiệt độ");
         pair("−  Giảm nhiệt", "TEMP-", "+  Tăng nhiệt", "TEMP+");
         section("Chế độ và luồng gió");
