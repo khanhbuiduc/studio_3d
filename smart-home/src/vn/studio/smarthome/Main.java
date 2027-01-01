@@ -59,11 +59,19 @@ public class Main extends Activity {
         });
     }
     private int temperature, mode;
-    private static final String[] MODES = {"Làm lạnh", "Hút ẩm", "Tự động"};
-    private static final int[] MODE_BITS = {3, 2, 0};
+    private static final String[] MODES = {"Cool · Làm lạnh", "Dry · Hút ẩm", "Auto · Tự động", "Heat · Sưởi"};
+    private static final int[] MODE_BITS = {3, 2, 0, 4};
+    private final Button[] modeKeys = new Button[MODES.length];
 
     private void refreshDisplay() {
         display.setText(temperature + " °C   ·   " + MODES[mode]);
+        for (int i = 0; i < modeKeys.length; i++) {
+            Button button = modeKeys[i];
+            if (button == null) continue;
+            button.setSelected(i == mode);
+            button.setBackgroundTintList(ColorStateList.valueOf(i == mode ? TEAL : -1));
+            button.setTextColor(i == mode ? -1 : INK);
+        }
     }
 
     // The second Panasonic frame starts at pulse 132. Each byte has eight
@@ -136,14 +144,6 @@ public class Main extends Activity {
         key.setEnabled(ready && signals.has(code));
         key.setAlpha(key.isEnabled() ? 1f : .5f);
         key.setOnClickListener(v -> {
-            if (code.equals("MODE")) {
-                new android.app.AlertDialog.Builder(this).setTitle("Chọn chế độ")
-                    .setSingleChoiceItems(MODES, mode, (dialog, choice) -> {
-                        dialog.dismiss();
-                        send(code, MODES[choice], temperature, choice, true);
-                    }).setNegativeButton("Đóng", null).show();
-                return;
-            }
             int degrees = temperature;
             if (code.equals("TEMP+")) degrees++;
             if (code.equals("TEMP-")) degrees--;
@@ -173,6 +173,21 @@ public class Main extends Activity {
             status.setText("Đã gửi · " + title);
         } catch (Exception e) {
             status.setText("Phát lệnh thất bại. Hãy thử lại.");
+        }
+    }
+
+    private void modeRow(int first, int second) {
+        LinearLayout row = new LinearLayout(this);
+        panel.addView(row);
+        for (int choice : new int[]{first, second}) {
+            Button button = new Button(this);
+            modeKeys[choice] = button;
+            button.setText(MODES[choice]);
+            button.setAllCaps(false);
+            button.setEnabled(ready);
+            button.setMinHeight(dp(50));
+            row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+            button.setOnClickListener(v -> send("MODE", MODES[choice], temperature, choice, true));
         }
     }
 
@@ -210,8 +225,12 @@ public class Main extends Activity {
         addPowerButton();
         section("Nhiệt độ");
         pair("−  Giảm nhiệt", "TEMP-", "+  Tăng nhiệt", "TEMP+");
-        section("Chế độ và luồng gió");
-        pair("Chế độ", "MODE", "Tốc độ quạt", "FAN SPD");
+        section("Chế độ");
+        modeRow(2, 0);
+        modeRow(1, 3);
+        refreshDisplay();
+        section("Luồng gió");
+        pair("Tốc độ quạt", "FAN SPD", null, null);
         pair("Cánh gió lên", "AIR SWG UP", "Cánh gió xuống", "AIR SWG DWN");
         section("Tiện ích");
         pair("ECONAVI", "ECONAVI", "Auto Comfort", "AUTO/COMFORT");
