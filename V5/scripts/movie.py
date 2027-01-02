@@ -149,6 +149,8 @@ def frame(t):
    pd.line([(92+b,810+27*sin(.024*b+t*2+j*.8)) for b in range(251)],['#755041','#ee9967',gold][j],2)
   for j,c in enumerate(['#9c3d27','#ee8145',gold,'#fff0dc']):
    xx=406+j*55;pd.ellipse((xx,797,xx+24,821),c)
+  if i == 0:
+   pd.text((92,870),'ngày 1 học làm video 3D.','#fff1dd',font(38))
   pd.text((92,931),'B O R N   F R O M   C O D E','#b0a7b3',font(18))
   mask=Image.fromarray(np.tile(np.uint8(255*a*np.clip((788-np.arange(788))/185,0,1)),(1080,1)))
   im.paste(panel,(0,0),mask)
